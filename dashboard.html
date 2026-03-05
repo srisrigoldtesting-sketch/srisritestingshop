@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - Sri Sri Gold Testing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 500: '#D4AF37', 600: '#B8860B' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-900 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold"><i class="fas fa-gem text-gold-500 mr-2"></i> Owner Portal</h1>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-300">Logged in as Bhanuchand</span>
+                <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm font-medium transition">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column: CMS & Stats -->
+        <div class="space-y-8">
+            <!-- Analytics -->
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Analytics Overview</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg text-center">
+                        <p class="text-blue-500 text-sm font-semibold">Registered Customers</p>
+                        <p class="text-3xl font-bold text-blue-700 mt-1" id="totalUsers">0</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg text-center">
+                        <p class="text-green-500 text-sm font-semibold">Active Logins (Mock)</p>
+                        <p class="text-3xl font-bold text-green-700 mt-1" id="activeLogins">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share Access -->
+            <div class="bg-white rounded-xl shadow p-6 text-center">
+                <h2 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Share Application</h2>
+                <div id="qrCodeContainer" class="mt-4"></div>
+            </div>
+
+            <!-- CMS -->
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Edit Shop Details (CMS)</h2>
+                <form id="editDetailsForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Address</label>
+                        <input type="text" id="editAddress" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Contact</label>
+                        <input type="text" id="editContact" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Timings</label>
+                        <input type="text" id="editTimings" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <button type="submit" class="w-full bg-gray-800 text-white py-2 rounded hover:bg-gray-700">Update Content</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Middle & Right Columns: Data Management & Inbox -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Upload Results -->
+            <div class="bg-white rounded-xl shadow p-6 border-t-4 border-gold-500">
+                <h2 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Upload Daily Test Result</h2>
+                <form id="addResultForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Customer Username</label>
+                        <input type="text" id="resultCustomer" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="resultDate" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Gold Purity (e.g., 22K, 91.6%)</label>
+                        <input type="text" id="resultPurity" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Weight (e.g., 10g)</label>
+                        <input type="text" id="resultWeight" class="mt-1 w-full px-3 py-2 border rounded" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700">Remarks / Extra Details</label>
+                        <textarea id="resultRemarks" rows="2" class="mt-1 w-full px-3 py-2 border rounded"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="bg-gold-600 text-white px-6 py-2 rounded font-medium hover:bg-gold-700 shadow-sm">Save Result</button>
+                    </div>
+                </form>
+
+                <!-- Recent Results Table -->
+                <div class="mt-8 overflow-x-auto">
+                    <h3 class="text-md font-semibold text-gray-700 mb-3">Recent Results</h3>
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-600">
+                                <th class="py-2 px-4 border-b">Customer</th>
+                                <th class="py-2 px-4 border-b">Date</th>
+                                <th class="py-2 px-4 border-b">Purity</th>
+                                <th class="py-2 px-4 border-b">Weight</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inbox Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Appointments -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h2 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Inbox: Appointments</h2>
+                    <ul id="appointmentItems" class="space-y-2 max-h-80 overflow-y-auto"></ul>
+                </div>
+
+                <!-- Feedback -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h2 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Inbox: Customer Feedback</h2>
+                    <ul id="feedbackItems" class="space-y-2 max-h-80 overflow-y-auto"></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

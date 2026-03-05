@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal - Sri Sri Gold Testing Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#FACC15',
+                            500: '#D4AF37', 
+                            600: '#B8860B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b-4 border-gold-500">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800"><i class="fas fa-gem text-gold-500 mr-2"></i> Sri Sri Gold Testing</h1>
+            <button onclick="logout()" class="text-sm font-medium text-red-600 hover:text-red-800"><i class="fas fa-sign-out-alt mr-1"></i> Logout</button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-gray-800">Welcome, <span id="userName" class="text-gold-600"></span>!</h2>
+            <p class="text-gray-500 mt-2">Access your testing history, book appointments, and more.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Check Results -->
+            <a href="results.html" class="bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:shadow-lg transition transform hover:-translate-y-1 block">
+                <div class="flex items-center">
+                    <div class="bg-gold-100 text-gold-600 rounded-full h-12 w-12 flex items-center justify-center text-xl">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-bold text-gray-800">Test Results</h3>
+                        <p class="text-sm text-gray-500">Search by Customer Username or view history.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Book Appointment -->
+            <a href="appointments.html" class="bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:shadow-lg transition transform hover:-translate-y-1 block">
+                <div class="flex items-center">
+                    <div class="bg-blue-100 text-blue-600 rounded-full h-12 w-12 flex items-center justify-center text-xl">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-bold text-gray-800">Book Appointment</h3>
+                        <p class="text-sm text-gray-500">Schedule a visit to the shop.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Shop Info -->
+            <a href="details.html" class="bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:shadow-lg transition transform hover:-translate-y-1 block">
+                <div class="flex items-center">
+                    <div class="bg-green-100 text-green-600 rounded-full h-12 w-12 flex items-center justify-center text-xl">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-bold text-gray-800">Shop Information</h3>
+                        <p class="text-sm text-gray-500">View timings, contact, and location.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Feedback -->
+            <a href="feedback.html" class="bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:shadow-lg transition transform hover:-translate-y-1 block">
+                <div class="flex items-center">
+                    <div class="bg-purple-100 text-purple-600 rounded-full h-12 w-12 flex items-center justify-center text-xl">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-bold text-gray-800">Feedback</h3>
+                        <p class="text-sm text-gray-500">Share your experience with us.</p>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
